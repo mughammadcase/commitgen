@@ -1,6 +1,7 @@
 import { commitTypes } from "./data.js";
 import { generateCommitMessage } from "./generator.js";
 import { validateForm } from "./validation.js";
+import { copyToClipboard } from "./clipboard.js";
 
 // Selects DOM elements
 const commitForm = document.getElementById("commit-form");
@@ -12,6 +13,7 @@ const bodyInput = document.getElementById("body");
 const footerInput = document.getElementById("footer");
 
 const commitOutput = document.getElementById("commit-output");
+const copyButton = document.getElementById("copy-button");
 
 // Builds the dropdown for commit type
 for (const commitType of commitTypes) {
@@ -43,5 +45,13 @@ function handleSubmit(event) {
   commitOutput.textContent = commitMessage;
 }
 
-// Event listeners
 commitForm.addEventListener("submit", handleSubmit);
+
+// Copy logic
+async function handleCopy() {
+  await copyToClipboard(commitOutput.textContent);
+
+  alert("Commit copied!");
+}
+
+copyButton.addEventListener("click", handleCopy);
