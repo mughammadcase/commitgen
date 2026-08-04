@@ -24,7 +24,65 @@
       </section>
 
       <section>
-        <!-- The live preview will go here -->
+        <form id="commit-form">
+          <div>
+            <label for="type">Commit Type</label>
+
+            <select name="type" id="type">
+              <option value="feat">feat</option>
+              <option value="fix">fix</option>
+              <option value="docs">docs</option>
+              <option value="style">style</option>
+              <option value="refactor">refactor</option>
+              <option value="perf">perf</option>
+              <option value="test">test</option>
+              <option value="build">build</option>
+              <option value="ops">ops</option>
+              <option value="chore">chore</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="scope">Scope (optional)</label>
+
+            <input type="text" id="scope" name="scope" placeholder="eg. auth" />
+          </div>
+
+          <div>
+            <label for="description">Description</label>
+
+            <input
+              type="text"
+              id="description"
+              name="description"
+              placeholder="eg. add login validation"
+            />
+          </div>
+
+          <div>
+            <label for="body">Body (optional)</label>
+
+            <textarea
+              name="body"
+              id="body"
+              rows="5"
+              placeholder="Explain why this change was made..."
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="footer">Footer (optional)</label>
+
+            <textarea
+              name="footer"
+              id="footer"
+              rows="3"
+              placeholder="eg. Fixes: #482"
+            ></textarea>
+          </div>
+
+          <button type="submit">Generate Commit</button>
+        </form>
       </section>
     </main>
 
