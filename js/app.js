@@ -1,4 +1,5 @@
 import { commitTypes } from "./data.js";
+import { generateCommitMessage } from "./generator.js";
 
 // Selects DOM elements
 const commitForm = document.getElementById("commit-form");
@@ -21,30 +22,18 @@ for (const commitType of commitTypes) {
   typeSelect.append(option);
 }
 
-// Creates the commit message
-function generateCommitMessage(type, scope, description, body, footer) {
-  let commitMessage = "";
-
-  if (scope) {
-    commitMessage = `${type}(${scope}): ${description}`;
-  } else {
-    commitMessage = `${type}: ${description}`;
-  }
-
-  if (body) {
-    commitMessage = commitMessage + `\n\n${body}`;
-  }
-
-  if (footer) {
-    commitMessage = commitMessage + `\n\n${footer}`;
-  }
-
-  return commitMessage;
+function validateForm() {
+  return descriptionInput.value.trim() !== "";
 }
 
 // Handles the submit event
 function handleSubmit(event) {
   event.preventDefault();
+
+  if (!validateForm()) {
+    alert("Description is required.");
+    return;
+  }
 
   const commitMessage = generateCommitMessage(
     typeSelect.value,
