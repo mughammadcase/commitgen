@@ -1,4 +1,4 @@
-const commitTypes = [
+export const commitTypes = [
   {
     type: "feat",
     description: "Adds a new feature.",
