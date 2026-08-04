@@ -30,12 +30,6 @@ export const commitTypes = [
   },
 
   {
-    type: "",
-    description: "",
-    example: "",
-  },
-
-  {
     type: "perf",
     description: "Improves performance.",
     example: "perf: optimize search",
