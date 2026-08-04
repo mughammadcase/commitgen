@@ -1,11 +1,15 @@
 import { commitTypes } from "./data.js";
 
 // Selects DOM elements
+const commitForm = document.getElementById("commit-form");
+
 const typeSelect = document.getElementById("type");
 const descriptionInput = document.getElementById("description");
-const commitForm = document.getElementById("commit-form");
-const commitOutput = document.getElementById("commit-output");
 const scopeInput = document.getElementById("scope");
+const bodyInput = document.getElementById("body");
+const footerInput = document.getElementById("footer");
+
+const commitOutput = document.getElementById("commit-output");
 
 // Builds the dropdown for commit type
 for (const commitType of commitTypes) {
@@ -18,12 +22,20 @@ for (const commitType of commitTypes) {
 }
 
 // Creates the commit message
-function generateCommitMessage(type, scope, description) {
+function generateCommitMessage(type, scope, description, body, footer) {
+  let commitMessage = "";
+
   if (scope) {
-    return `${type}(${scope}): ${description}`;
+    commitMessage = `${type}(${scope}): ${description}`;
+  } else {
+    commitMessage = `${type}: ${description}`;
   }
 
-  return `${type}: ${description}`;
+  if (body) {
+    commitMessage = commitMessage + `\n\n${body}`;
+  }
+
+  return commitMessage;
 }
 
 // Handles the submit event
@@ -34,6 +46,8 @@ function handleSubmit(event) {
     typeSelect.value,
     scopeInput.value,
     descriptionInput.value,
+    bodyInput.value,
+    footerInput.value,
   );
 
   commitOutput.textContent = commitMessage;
