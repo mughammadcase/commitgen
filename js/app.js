@@ -35,6 +35,10 @@ function generateCommitMessage(type, scope, description, body, footer) {
     commitMessage = commitMessage + `\n\n${body}`;
   }
 
+  if (footer) {
+    commitMessage = commitMessage + `\n\n${footer}`;
+  }
+
   return commitMessage;
 }
 
