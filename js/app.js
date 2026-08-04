@@ -1,5 +1,6 @@
 import { commitTypes } from "./data.js";
 import { generateCommitMessage } from "./generator.js";
+import { validateForm } from "./validation.js";
 
 // Selects DOM elements
 const commitForm = document.getElementById("commit-form");
@@ -22,15 +23,11 @@ for (const commitType of commitTypes) {
   typeSelect.append(option);
 }
 
-function validateForm() {
-  return descriptionInput.value.trim() !== "";
-}
-
 // Handles the submit event
 function handleSubmit(event) {
   event.preventDefault();
 
-  if (!validateForm()) {
+  if (!validateForm(descriptionInput.value)) {
     alert("Description is required.");
     return;
   }
