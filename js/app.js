@@ -1,5 +1,5 @@
 import { commitTypes } from "./data.js";
-import { generateCommitMessage } from "./generator.js";
+import { generateCommitMessage, generateGitCommand } from "./generator.js";
 import { validateForm } from "./validation.js";
 import { copyToClipboard } from "./clipboard.js";
 import {
@@ -23,6 +23,8 @@ const footerInput = document.getElementById("footer");
 const commitOutput = document.getElementById("commit-output");
 const copyButton = document.getElementById("copy-button");
 const toast = document.getElementById("toast");
+
+let gitCommand = "";
 
 // Builds the dropdown for commit type
 for (const commitType of commitTypes) {
@@ -62,6 +64,14 @@ function updateCommitPreview() {
     footerInput.value,
   );
 
+  gitCommand = generateGitCommand(
+    typeSelect.value,
+    scopeInput.value,
+    descriptionInput.value,
+    bodyInput.value,
+    footerInput.value,
+  );
+
   displayCommit(commitOutput, commitMessage);
 }
 
@@ -74,7 +84,7 @@ async function handleCopy() {
     return;
   }
 
-  await copyToClipboard(commitOutput.textContent);
+  await copyToClipboard(gitCommand);
 
   disableButton(copyButton);
 

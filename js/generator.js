@@ -17,3 +17,21 @@ export function generateCommitMessage(type, scope, description, body, footer) {
 
   return commitMessage;
 }
+
+export function generateGitCommand(type, scope, description, body, footer) {
+  const header = scope
+    ? `${type}(${scope}): ${description}`
+    : `${type}: ${description}`;
+
+  let command = `git commit -m "${header}"`;
+
+  if (body) {
+    command += ` -m "${body}"`;
+  }
+
+  if (footer) {
+    command += ` -m "${footer}"`;
+  }
+
+  return command;
+}
