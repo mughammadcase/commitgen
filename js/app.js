@@ -2,7 +2,12 @@ import { commitTypes } from "./data.js";
 import { generateCommitMessage } from "./generator.js";
 import { validateForm } from "./validation.js";
 import { copyToClipboard } from "./clipboard.js";
-import { displayCommit } from "./ui.js";
+import {
+  displayCommit,
+  showEmptyState,
+  showCopiedState,
+  resetCopyButton,
+} from "./ui.js";
 
 // Selects DOM elements
 const commitForm = document.getElementById("commit-form");
@@ -42,7 +47,7 @@ commitForm.addEventListener("submit", handleSubmit);
 
 function updateCommitPreview() {
   if (!validateForm(descriptionInput.value)) {
-    displayCommit(commitOutput, "Generated commit will appear here...");
+    showEmptyState(commitOutput);
     return;
   }
 
@@ -63,7 +68,11 @@ commitForm.addEventListener("input", updateCommitPreview);
 async function handleCopy() {
   await copyToClipboard(commitOutput.textContent);
 
-  alert("Commit copied!");
+  showCopiedState(copyButton);
+
+  setTimeout(() => {
+    resetCopyButton(copyButton);
+  }, 2000);
 }
 
 copyButton.addEventListener("click", handleCopy);
