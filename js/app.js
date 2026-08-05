@@ -2,6 +2,7 @@ import { commitTypes } from "./data.js";
 import { generateCommitMessage } from "./generator.js";
 import { validateForm } from "./validation.js";
 import { copyToClipboard } from "./clipboard.js";
+import { displayCommit } from "./ui.js";
 
 // Selects DOM elements
 const commitForm = document.getElementById("commit-form");
@@ -34,6 +35,17 @@ function handleSubmit(event) {
     return;
   }
 
+  updateCommitPreview();
+}
+
+commitForm.addEventListener("submit", handleSubmit);
+
+function updateCommitPreview() {
+  if (!validateForm(descriptionInput.value)) {
+    displayCommit(commitOutput, "Generated commit will appear here...");
+    return;
+  }
+
   const commitMessage = generateCommitMessage(
     typeSelect.value,
     scopeInput.value,
@@ -42,10 +54,10 @@ function handleSubmit(event) {
     footerInput.value,
   );
 
-  commitOutput.textContent = commitMessage;
+  displayCommit(commitOutput, commitMessage);
 }
 
-commitForm.addEventListener("submit", handleSubmit);
+commitForm.addEventListener("input", updateCommitPreview);
 
 // Copy logic
 async function handleCopy() {
