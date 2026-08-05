@@ -67,6 +67,11 @@ commitForm.addEventListener("input", updateCommitPreview);
 
 // Copy logic
 async function handleCopy() {
+  if (!validateForm(descriptionInput.value)) {
+    showToast(toast, "Nothing to copy");
+    return;
+  }
+
   await copyToClipboard(commitOutput.textContent);
 
   disableButton(copyButton);
