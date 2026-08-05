@@ -274,6 +274,14 @@ button:active {
   color: white;
 }
 
+button:disabled {
+  background-color: #b5b5b7;
+  cursor: default;
+  opacity: 1;
+
+  transform: none;
+}
+
 /* ==========================================================================
    8. OUTPUT PANEL
    ========================================================================== */
@@ -320,7 +328,45 @@ button:active {
 }
 
 /* ==========================================================================
-   9. Animations
+   9. TOAST
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+
+  top: 24px;
+  left: 50%;
+
+  transform: translateX(-50%) translateY(-12px);
+
+  padding: 12px 20px;
+
+  border-radius: var(--radius-pill);
+
+  background: rgba(39, 39, 41, 0.88);
+  color: white;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   10. Animations
    ========================================================================== */
 
 @keyframes fade-up {
@@ -336,7 +382,7 @@ button:active {
 }
 
 /* ==========================================================================
-   10. Accessability
+   11. Accessability
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {

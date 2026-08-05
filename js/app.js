@@ -5,8 +5,8 @@ import { copyToClipboard } from "./clipboard.js";
 import {
   displayCommit,
   showEmptyState,
-  showCopiedState,
-  resetCopyButton,
+  showToast,
+  disableButton,
 } from "./ui.js";
 
 // Selects DOM elements
@@ -20,6 +20,7 @@ const footerInput = document.getElementById("footer");
 
 const commitOutput = document.getElementById("commit-output");
 const copyButton = document.getElementById("copy-button");
+const toast = document.getElementById("toast");
 
 // Builds the dropdown for commit type
 for (const commitType of commitTypes) {
@@ -68,11 +69,9 @@ commitForm.addEventListener("input", updateCommitPreview);
 async function handleCopy() {
   await copyToClipboard(commitOutput.textContent);
 
-  showCopiedState(copyButton);
+  disableButton(copyButton);
 
-  setTimeout(() => {
-    resetCopyButton(copyButton);
-  }, 2000);
+  showToast(toast, "Commit copied to clipboard");
 }
 
 copyButton.addEventListener("click", handleCopy);
