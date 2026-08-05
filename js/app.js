@@ -7,6 +7,8 @@ import {
   showEmptyState,
   showToast,
   disableButton,
+  enableButton,
+  TOAST_DURATION,
 } from "./ui.js";
 
 // Selects DOM elements
@@ -77,6 +79,10 @@ async function handleCopy() {
   disableButton(copyButton);
 
   showToast(toast, "Commit copied to clipboard");
+
+  setTimeout(() => {
+    enableButton(copyButton);
+  }, TOAST_DURATION);
 }
 
 copyButton.addEventListener("click", handleCopy);
