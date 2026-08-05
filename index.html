@@ -8,10 +8,10 @@
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <header><h1>CommitGen</h1></header>
+    <header class="app-header"><h1>CommitGen</h1></header>
 
     <main>
-      <section>
+      <section class="hero">
         <h2>Generate Conventional Commit Messages</h2>
         <p>
           Build clean, standardized commit messages that follow the Conventional
@@ -19,8 +19,8 @@
         </p>
       </section>
 
-      <section>
-        <form id="commit-form">
+      <section class="generator">
+        <form id="commit-form" class="commit-form">
           <div>
             <label for="type">Commit Type</label>
 
@@ -68,7 +68,7 @@
           <button type="submit">Generate Commit</button>
         </form>
 
-        <section>
+        <section class="output">
           <h2>Generated Commit</h2>
 
           <pre id="commit-output">
