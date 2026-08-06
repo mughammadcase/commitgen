@@ -19,6 +19,7 @@ const descriptionInput = document.getElementById("description");
 const scopeInput = document.getElementById("scope");
 const bodyInput = document.getElementById("body");
 const footerInput = document.getElementById("footer");
+const resetButton = document.getElementById("reset-button");
 
 const commitOutput = document.getElementById("commit-output");
 const copyButton = document.getElementById("copy-button");
@@ -36,19 +37,18 @@ for (const commitType of commitTypes) {
   typeSelect.append(option);
 }
 
-// Handles the submit event
-function handleSubmit(event) {
-  event.preventDefault();
+// Resets the form
+function handleReset() {
+  commitForm.reset();
 
-  if (!validateForm(descriptionInput.value)) {
-    alert("Description is required.");
-    return;
-  }
+  typeSelect.selectedIndex = 0;
 
-  updateCommitPreview();
+  showEmptyState(commitOutput);
+
+  gitCommand = "";
 }
 
-commitForm.addEventListener("submit", handleSubmit);
+resetButton.addEventListener("click", handleReset);
 
 function updateCommitPreview() {
   if (!validateForm(descriptionInput.value)) {
@@ -64,6 +64,8 @@ function updateCommitPreview() {
     footerInput.value,
   );
 
+  displayCommit(commitOutput, commitMessage);
+
   gitCommand = generateGitCommand(
     typeSelect.value,
     scopeInput.value,
@@ -71,8 +73,6 @@ function updateCommitPreview() {
     bodyInput.value,
     footerInput.value,
   );
-
-  displayCommit(commitOutput, commitMessage);
 }
 
 commitForm.addEventListener("input", updateCommitPreview);
