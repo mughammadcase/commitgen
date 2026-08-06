@@ -126,37 +126,41 @@ main {
    5. TYPOGRAPHY
    ========================================================================== */
 
-.app-header h1 {
-  font-size: 40px;
-  font-weight: 600;
-}
-
-.hero {
-  max-width: 760px;
-  margin-inline: auto;
-  text-align: center;
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 
   animation: fade-up 500ms ease-out;
 }
 
-.hero h2 {
-  margin-bottom: 21px;
-
-  font-size: 56px;
+.app-header h1 {
+  font-size: 40px;
   font-weight: 600;
-  line-height: 1.07;
-
-  letter-spacing: -0.28px;
+  letter-spacing: -0.03em;
 }
 
-.hero p {
-  max-width: 680px;
-  margin-inline: auto;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+}
+
+.tagline {
+  max-width: 640px;
+
+  text-align: center;
+
   color: var(--color-text-muted);
 
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 300;
-
   line-height: 1.5;
 }
 
