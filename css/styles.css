@@ -32,7 +32,7 @@ body {
   display: flex;
   justify-content: center;
 
-  padding: 80px 32px;
+  padding: 30px 32px;
 }
 
 img,
@@ -374,7 +374,72 @@ button:not(:disabled):active {
 }
 
 /* ==========================================================================
-   10. Animations
+   10. FOOTER
+   ========================================================================== */
+
+.app-footer {
+  margin-top: 60px;
+  padding-top: 25px;
+
+  border-top: 1px solid var(--color-border);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.footer-text {
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.footer-text strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: var(--color-text-muted);
+
+  border-radius: 9999px;
+
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-primary);
+
+  background: rgba(0, 102, 204, 0.08);
+
+  transform: translateY(-2px);
+}
+
+.footer-links a:active {
+  transform: scale(0.96);
+}
+
+.footer-links svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ==========================================================================
+   11. Animations
    ========================================================================== */
 
 @keyframes fade-up {
@@ -390,7 +455,7 @@ button:not(:disabled):active {
 }
 
 /* ==========================================================================
-   11. Accessability
+   12. Accessability
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
