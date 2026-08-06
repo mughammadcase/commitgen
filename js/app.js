@@ -27,6 +27,8 @@ const toast = document.getElementById("toast");
 
 let gitCommand = "";
 
+showEmptyState(commitOutput);
+
 // Builds the dropdown for commit type
 for (const commitType of commitTypes) {
   const option = document.createElement("option");
@@ -43,8 +45,6 @@ function handleReset() {
 
   typeSelect.selectedIndex = 0;
 
-  showEmptyState(commitOutput);
-
   gitCommand = "";
 }
 
@@ -52,7 +52,6 @@ resetButton.addEventListener("click", handleReset);
 
 function updateCommitPreview() {
   if (!validateForm(descriptionInput.value)) {
-    showEmptyState(commitOutput);
     return;
   }
 
