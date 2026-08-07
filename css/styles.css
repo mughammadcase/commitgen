@@ -111,7 +111,7 @@ main {
 
   display: flex;
   flex-direction: column;
-  gap: 80px;
+  gap: 2.5rem;
 }
 
 .generator {
@@ -153,13 +153,13 @@ main {
 }
 
 .tagline {
-  max-width: 640px;
+  max-width: 710px;
 
   text-align: center;
 
   color: var(--color-text-muted);
 
-  font-size: 20px;
+  font-size: 1.1rem;
   font-weight: 300;
   line-height: 1.5;
 }
@@ -188,7 +188,7 @@ label {
 
   background: var(--color-surface);
 
-  gap: var(--space-lg);
+  gap: var(--space-md);
   padding: 40px;
 
   border: 1px solid var(--color-border);
@@ -378,9 +378,6 @@ button:not(:disabled):active {
    ========================================================================== */
 
 .app-footer {
-  margin-top: 60px;
-  padding-top: 25px;
-
   border-top: 1px solid var(--color-border);
 
   display: flex;
